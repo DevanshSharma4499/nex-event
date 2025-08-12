@@ -1,0 +1,54 @@
+# Server configuration
+server:
+  port: 9090
+
+jwt:
+  secret-key: V2h5SXNBUmF2ZW5MaWtlQVdyaXRpbmdEZXNrP0JlY2F1c2VJVGhhc0FBbGxUaGVBbnN3ZXJzIQ==
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/eventdb?createDatabaseIfNotExist=true
+    username: root
+    password: Ad!34499??
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  application:
+    name: event-booking-app
+
+  mail:
+    host: smtp-relay.brevo.com
+    port: 587
+    username: PLACEHOLDER
+    password: PLACEHOLDER
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+
+stripe:
+  secret:
+    key: PLACEHOLDER
+  webhook:
+    secret: PLACEHOLDER
+
+# AWS S3 configuration not used as i used Cloudinary, for image
+aws:
+  s3:
+    bucket-name: your-unique-nexevent-bucket-name
+    region: your-bucket-region
+  credentials:
+    access-key: PLACEHOLDER
+    secret-key: PLACEHOLDER
+
+# --- UPDATE: Add Cloudinary Configuration ---
+cloudinary:
+  cloud-name: PLACEHOLDER
+  api-key: PLACEHOLDER
+  api-secret: PLACEHOLDER

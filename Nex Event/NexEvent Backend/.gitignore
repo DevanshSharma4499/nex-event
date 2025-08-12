@@ -1,0 +1,44 @@
+# ===================================================================
+# Standard Maven/Java ignores
+# ===================================================================
+
+# Compiled class files and packaged archives
+/target/
+
+# Log files
+*.log
+*.log.*
+
+# Maven Wrapper Jar
+.mvn/wrapper/maven-wrapper.jar
+
+
+# ===================================================================
+# IDE specific ignores
+# ===================================================================
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# STS / Eclipse
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+
+# VS Code
+.vscode/
