@@ -25,6 +25,8 @@ public interface EventService {
     List<AttendeeDto> getAttendeesForEvent(UUID eventId, User currentUser);
     List<EventImageDto> getImagesForEvent(UUID eventId); 
     void deleteEventImage(UUID eventId, UUID imageId, User currentUser);
+
+    List<EventDto> searchEvents(String keyword);
   
 }
 

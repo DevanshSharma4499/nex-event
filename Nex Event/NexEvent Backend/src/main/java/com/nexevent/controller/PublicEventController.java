@@ -11,12 +11,12 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 import java.util.UUID;
 
- 
 @RestController
 @RequestMapping("/api/events")
 @RequiredArgsConstructor
@@ -25,32 +25,40 @@ public class PublicEventController {
     private final EventService eventService;
     private final TicketTypeService ticketTypeService;
 
-     
     @GetMapping
     public ResponseEntity<List<EventDto>> getAllUpcomingEvents() {
         List<EventDto> events = eventService.getAllUpcomingEvents();
         return ResponseEntity.ok(events);
     }
 
-     
     @GetMapping("/{eventId}")
     public ResponseEntity<EventDto> getEventById(@PathVariable UUID eventId) {
         EventDto event = eventService.getEventById(eventId);
         return ResponseEntity.ok(event);
     }
-    
-     
+
     @GetMapping("/{eventId}/tickets")
     public ResponseEntity<List<TicketTypeDto>> getPublicTicketTypesForEvent(@PathVariable UUID eventId) {
         // We need to add this new method to the TicketTypeService
         List<TicketTypeDto> ticketTypes = ticketTypeService.getPublicTicketTypesForEvent(eventId);
         return ResponseEntity.ok(ticketTypes);
     }
-    
-     
+
     @GetMapping("/{eventId}/images")
     public ResponseEntity<List<EventImageDto>> getPublicImagesForEvent(@PathVariable UUID eventId) {
         List<EventImageDto> images = eventService.getImagesForEvent(eventId);
         return ResponseEntity.ok(images);
+    }
+
+
+
+
+
+
+    
+    @GetMapping("/search")
+    public ResponseEntity<List<EventDto>> searchEvents(@RequestParam(value = "query", required = false) String query) {
+        List<EventDto> events = eventService.searchEvents(query);
+        return ResponseEntity.ok(events);
     }
 }

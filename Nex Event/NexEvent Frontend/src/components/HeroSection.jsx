@@ -1,6 +1,11 @@
 import { Search } from "lucide-react";
 
-export default function HeroSection() {
+const HeroSection = ({ searchQuery, setSearchQuery, onSearch }) => {
+  const handleSearchSubmit = (e) => {
+    e.preventDefault();
+    onSearch();
+  };
+
   return (
     <div className="bg-white dark:bg-gray-900">
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-24 text-center">
@@ -14,21 +19,31 @@ export default function HeroSection() {
           From concerts and sports to tech talks and workshops, find and book
           tickets for the best events happening near you.
         </p>
-        <div className="mt-8 max-w-xl mx-auto flex items-center gap-2">
+        <form
+          onSubmit={handleSearchSubmit}
+          className="mt-8 max-w-xl mx-auto flex items-center gap-2"
+        >
           <div className="relative w-full">
             <input
               type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by event, artist, or city..."
               className="w-full pl-5 pr-14 py-3 rounded-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm"
             />
             <div className="absolute right-2 top-1/2 -translate-y-1/2">
-              <button className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-full p-2 transition-colors">
+              <button
+                type="submit"
+                className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-full p-2 transition-colors"
+              >
                 <Search className="w-5 h-5" />
               </button>
             </div>
           </div>
-        </div>
+        </form>
       </div>
     </div>
   );
-}
+};
+
+export default HeroSection;

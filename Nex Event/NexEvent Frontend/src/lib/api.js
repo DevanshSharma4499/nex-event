@@ -422,3 +422,15 @@ export const createRazorpayOrder = async (orderId) => {
   }
   return response.json();
 };
+
+export const searchEvents = async (query) => {
+  if (!query) {
+    return fetchEvents();ts
+  }
+
+  const response = await fetch(`${API_BASE_URL}/events/search?query=${encodeURIComponent(query)}`);
+  if (!response.ok) {
+    throw new Error('Failed to search for events');
+  }
+  return response.json();
+};
